@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blush Admin Dashboard</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --blush-1: #fff6f8;
+      --blush-2: #fce5eb;
+      --blush-3: #f8c8d3;
+      --accent: #d96c85;
+      --muted: #6b5b5f;
+      --card-shadow: 0 8px 30px rgba(217,108,133,0.08);
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--blush-1), #fff);
+      min-height: 100vh;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #3b2f33;
+    }
+
+    /* Layout */
+    .sidebar {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ffeef2, #fffafc);
+      border-right: 1px solid rgba(219,160,176,0.4);
+      padding: 22px 18px;
+    }
+    .sidebar .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+    .nav-link {
+      color: #6b4a55;
+      font-weight: 600;
+    }
+    .nav-link .bi { color: var(--accent); margin-right:10px; }
+
+    .content {
+      padding: 28px;
+    }
+
+    .topbar {
+      height: 70px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      padding: 10px 18px;
+      gap: 16px;
+    }
+
+    .stat-card {
+      border-radius: 14px;
+      background: linear-gradient(180deg,#fff,#fff);
+      box-shadow: var(--card-shadow);
+      padding: 18px;
+    }
+
+    .stat-card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(180deg,var(--accent),#c94d6b);
+      font-size: 20px;
+      margin-right: 12px;
+    }
+
+    .card-compact {
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+      background: #fff;
+    }
+
+    .orders-table tbody tr:hover { background: #fff1f6; }
+
+    .product-thumb {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(217,108,133,0.12);
+    }
+
+    .badge-pink {
+      background: linear-gradient(90deg,#ff9fb8,#d96c85);
+      color: white;
+    }
+
+    /* smaller screens */
+    @media (max-width: 991px){
+      .sidebar { display: none; }
+      .sidebar-collapsed { display: block; }
+    }
+    @media (min-width: 992px){
+      .sidebar-collapsed { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container-fluid">
+    <div class="row g-0">
+
+      <!-- SIDEBAR -->
+      <aside class="col-12 col-lg-2 sidebar d-flex flex-column">
+        <div class="d-flex align-items-center mb-4">
+          <div class="me-2">
+            <img src="https://i.pravatar.cc/48?img=65" alt="logo" style="border-radius:8px;">
+          </div>
+          <div>
+            <div class="brand">BlushShop</div>
+            <small class="text-muted">Admin</small>
+          </div>
+        </div>
+
+        <nav class="nav flex-column gap-1">
+          <a class="nav-link d-flex align-items-center px-2 py-2 rounded" href="#"><i class="bi bi-speedometer2"></i> Dashboard</a>
+          <a class="nav-link d-flex align-items-center px-2 py-2 rounded" href="#"><i class="bi bi-basket"></i> Orders</a>
+          <a class="nav-link d-flex align-items-center px-2 py-2 rounded" href="#"><i class="bi bi-box-seam"></i> Products</a>
+          <a class="nav-link d-flex align-items-center px-2 py-2 rounded" href="#"><i class="bi bi-people"></i> Customers</a>
+          <a class="nav-link d-flex align-items-center px-2 py-2 rounded" href="#"><i class="bi bi-graph-up"></i> Analytics</a>
+          <a class="nav-link d-flex align-items-center px-2 py-2 rounded" href="#"><i class="bi bi-gear"></i> Settings</a>
+        </nav>
+
+        <div class="mt-auto">
+          <small class="text-muted">Theme</small>
+          <div class="d-flex align-items-center gap-2 mt-2">
+            <div style="width:26px;height:26px;border-radius:6px;background:#fff6f8;border:1px solid rgba(217,108,133,0.2)"></div>
+            <div style="width:26px;height:26px;border-radius:6px;background:#fff"></div>
+          </div>
+          <div class="mt-4">
+            <small class="text-muted">Logged as</small>
+            <div class="d-flex align-items-center gap-2 mt-2">
+              <img src="https://i.pravatar.cc/40?img=12" style="border-radius:8px;">
+              <div>
+                <div style="font-weight:700">Anjali</div>
+                <small class="text-muted">Owner</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="col-12 col-lg-10 content">
+
+        <!-- Topbar -->
+        <div class="d-flex justify-content-between align-items-center mb-4 topbar">
+          <div class="d-flex align-items-center gap-3">
+            <button id="toggleSidebar" class="btn btn-light btn-sm d-lg-none"><i class="bi bi-list"></i></button>
+            <div>
+              <h5 class="mb-0" style="font-weight:700">Dashboard</h5>
+              <small class="text-muted">Welcome back, Anjali — here's what's up today</small>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <div class="input-group" style="min-width:260px;">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input id="globalSearch" type="text" class="form-control" placeholder="Search orders, products, customers...">
+            </div>
+
+            <button class="btn btn-light position-relative">
+              <i class="bi bi-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+            </button>
+
+            <div class="dropdown">
+              <a class="d-flex align-items-center text-decoration-none" href="#" id="profileDropdown" data-bs-toggle="dropdown">
+                <img src="https://i.pravatar.cc/36?img=12" style="border-radius:8px;" class="me-2">
+                <div class="d-none d-md-block text-end">
+                  <div style="font-weight:700">Anjali</div>
+                  <small class="text-muted">Admin</small>
+                </div>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li><a class="dropdown-item" href="#">Settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="row gx-3 gy-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-card d-flex align-items-center gap-2">
+              <div class="icon"><i class="bi bi-basket"></i></div>
+              <div>
+                <div class="small text-muted">Orders</div>
+                <div style="font-weight:700;font-size:1.2rem">1,248</div>
+                <small class="text-success">+8% vs last week</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-card d-flex align-items-center gap-2">
+              <div class="icon"><i class="bi bi-currency-rupee"></i></div>
+              <div>
+                <div class="small text-muted">Sales</div>
+                <div style="font-weight:700;font-size:1.2rem">₹1,82,540</div>
+                <small class="text-success">+12% vs last week</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-card d-flex align-items-center gap-2">
+              <div class="icon"><i class="bi bi-people"></i></div>
+              <div>
+                <div class="small text-muted">Customers</div>
+                <div style="font-weight:700;font-size:1.2rem">3,452</div>
+                <small class="text-danger">-1% vs last week</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="stat-card d-flex align-items-center gap-2">
+              <div class="icon"><i class="bi bi-graph-up"></i></div>
+              <div>
+                <div class="small text-muted">Avg Order Value</div>
+                <div style="font-weight:700;font-size:1.2rem">₹1,462</div>
+                <small class="text-success">+4% vs last week</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts + Recent Orders -->
+        <div class="row gx-3 gy-3 mb-4">
+          <div class="col-lg-7">
+            <div class="card-compact">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 style="font-weight:700">Sales Overview</h6>
+                <div>
+                  <select id="chartRange" class="form-select form-select-sm">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                  </select>
+                </div>
+              </div>
+              <canvas id="salesChart" height="160"></canvas>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-compact mb-3">
+              <h6 style="font-weight:700">Top Categories</h6>
+              <canvas id="catChart" height="180"></canvas>
+            </div>
+
+            <div class="card-compact">
+              <h6 style="font-weight:700">Quick Actions</h6>
+              <div class="d-flex gap-2 flex-wrap mt-2">
+                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus"></i> Add Product</button>
+                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-people"></i> Add Customer</button>
+                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-text"></i> Export CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders & Products -->
+        <div class="row gx-3 gy-3">
+          <div class="col-lg-7">
+            <div class="card-compact">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 style="font-weight:700">Recent Orders</h6>
+                <div class="input-group input-group-sm" style="max-width:220px;">
+                  <span class="input-group-text"><i class="bi bi-search"></i></span>
+                  <input id="orderSearch" class="form-control form-control-sm" placeholder="Search orders...">
+                </div>
+              </div>
+
+              <div style="max-height: 360px; overflow:auto;">
+                <table class="table orders-table mb-0">
+                  <thead class="table-light sticky-top">
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th class="text-end">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersTbody">
+                    <!-- sample rows -->
+                    <tr>
+                      <td>#10021</td>
+                      <td>Aisha K.</td>
+                      <td>2025-10-28</td>
+                      <td><span class="badge badge-pink">Delivered</span></td>
+                      <td class="text-end">₹1,299</td>
+                    </tr>
+                    <tr>
+                      <td>#10020</td>
+                      <td>Rohan P.</td>
+                      <td>2025-10-28</td>
+                      <td><span class="badge bg-warning text-dark">Preparing</span></td>
+                      <td class="text-end">₹599</td>
+                    </tr>
+                    <tr>
+                      <td>#10019</td>
+                      <td>Sneha V.</td>
+                      <td>2025-10-27</td>
+                      <td><span class="badge bg-danger">Cancelled</span></td>
+                      <td class="text-end">₹0</td>
+                    </tr>
+                    <tr>
+                      <td>#10018</td>
+                      <td>Aditya R.</td>
+                      <td>2025-10-27</td>
+                      <td><span class="badge badge-pink">Delivered</span></td>
+                      <td class="text-end">₹2,199</td>
+                    </tr>
+                    <tr>
+                      <td>#10017</td>
+                      <td>Meera P.</td>
+                      <td>2025-10-26</td>
+                      <td><span class="badge bg-success">Out for delivery</span></td>
+                      <td class="text-end">₹349</td>
+                    </tr>
+                    <!-- add more as needed -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-compact">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 style="font-weight:700">Top Products</h6>
+                <small class="text-muted">Best sellers</small>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://source.unsplash.com/80x80/?dress" class="product-thumb" alt="">
+                  <div class="flex-grow-1">
+                    <div style="font-weight:700">Blush Satin Gown</div>
+                    <small class="text-muted">₹3,499 • 124 sold</small>
+                  </div>
+                  <div>
+                    <span class="badge badge-pink">₹500 OFF</span>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://source.unsplash.com/80x80/?shoes" class="product-thumb" alt="">
+                  <div class="flex-grow-1">
+                    <div style="font-weight:700">Pearl Heels</div>
+                    <small class="text-muted">₹1,299 • 92 sold</small>
+                  </div>
+                  <div>
+                    <span class="badge bg-success">HOT</span>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://source.unsplash.com/80x80/?jewelry" class="product-thumb" alt="">
+                  <div class="flex-grow-1">
+                    <div style="font-weight:700">Rose Gold Bracelet</div>
+                    <small class="text-muted">₹999 • 60 sold</small>
+                  </div>
+                  <div>
+                    <span class="badge bg-info text-dark">NEW</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="card-compact mt-3">
+              <h6 style="font-weight:700">Quick Stats</h6>
+              <div class="d-flex justify-content-between mt-2">
+                <div>
+                  <div class="small text-muted">Return Rate</div>
+                  <div style="font-weight:700">2.4%</div>
+                </div>
+                <div>
+                  <div class="small text-muted">Avg Shipping</div>
+                  <div style="font-weight:700">2.1 days</div>
+                </div>
+                <div>
+                  <div class="small text-muted">Conversion</div>
+                  <div style="font-weight:700">3.2%</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="mt-4 text-center small text-muted">
+          © 2025 BlushShop · Built with ❤️
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Optional small overlay sidebar for mobile when toggled -->
+  <div id="mobileSidebar" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1050;">
+    <div style="width:260px; background:linear-gradient(180deg,#fff6f8,#fff); height:100%; padding:18px;">
+      <div class="d-flex align-items-center mb-3">
+        <img src="https://i.pravatar.cc/48?img=65" style="border-radius:8px;" class="me-2">
+        <div>
+          <div style="font-weight:700;color:var(--accent)">BlushShop</div>
+          <small class="text-muted">Admin</small>
+        </div>
+      </div>
+      <div class="d-flex flex-column gap-2">
+        <a class="nav-link" href="#">Dashboard</a>
+        <a class="nav-link" href="#">Orders</a>
+        <a class="nav-link" href="#">Products</a>
+        <a class="nav-link" href="#">Customers</a>
+        <a class="nav-link" href="#">Analytics</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Sidebar toggle for mobile
+    document.getElementById('toggleSidebar').addEventListener('click', function(){
+      const mobile = document.getElementById('mobileSidebar');
+      mobile.style.display = mobile.style.display === 'block' ? 'none' : 'block';
+    });
+    document.getElementById('mobileSidebar').addEventListener('click', function(e){
+      if(e.target === this) this.style.display = 'none';
+    });
+
+    // CHARTS: Sales line & categories doughnut
+    const salesCtx = document.getElementById('salesChart').getContext('2d');
+    const catCtx = document.getElementById('catChart').getContext('2d');
+
+    // sample data generator (you'll replace with real)
+    function getSalesData(days){
+      const labels = [];
+      const data = [];
+      for(let i=days; i>0; i--){
+        labels.push(`${i}d`);
+        data.push(Math.floor(5000 + Math.random()*15000));
+      }
+      return {labels: labels.reverse(), data: data.reverse()};
+    }
+
+    // initial
+    let salesData = getSalesData(30);
+    const salesChart = new Chart(salesCtx, {
+      type:'line',
+      data:{
+        labels: salesData.labels,
+        datasets:[{
+          label:'Daily Revenue (₹)',
+          data:salesData.data,
+          borderColor:'#d96c85',
+          backgroundColor: 'rgba(217,108,133,0.12)',
+          tension:0.28,
+          pointRadius:2,
+          fill:true
+        }]
+      },
+      options:{
+        responsive:true,
+        plugins:{legend:{display:false}},
+        scales:{
+          y:{beginAtZero:true}
+        }
+      }
+    });
+
+    const catChart = new Chart(catCtx, {
+      type:'doughnut',
+      data:{
+        labels:['Dresses','Accessories','Shoes','Jewellery','Others'],
+        datasets:[{
+          data:[45,18,15,12,10],
+          backgroundColor:['#ffb6c1','#ff98b8','#f8c8d3','#d96c85','#ffd7e2'],
+          hoverOffset:6
+        }]
+      },
+      options:{
+        responsive:true,
+        plugins:{legend:{position:'bottom'}}
+      }
+    });
+
+    // change chart range
+    document.getElementById('chartRange').addEventListener('change', function(){
+      const days = parseInt(this.value,10);
+      const d = getSalesData(days);
+      salesChart.data.labels = d.labels;
+      salesChart.data.datasets[0].data = d.data;
+      salesChart.update();
+    });
+
+    // Orders search filter
+    const orderSearch = document.getElementById('orderSearch');
+    const ordersTbody = document.getElementById('ordersTbody');
+
+    orderSearch.addEventListener('keyup', function(){
+      const q = this.value.toLowerCase();
+      Array.from(ordersTbody.rows).forEach(row=>{
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+
+    // global search: highlights matching area (basic)
+    const globalSearch = document.getElementById('globalSearch');
+    globalSearch.addEventListener('keyup', function(){
+      // simple demo: filter orders table as well
+      const q = this.value.toLowerCase();
+      Array.from(ordersTbody.rows).forEach(row=>{
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+
+    // small helper: style custom badges
+    document.querySelectorAll('.badge-pink').forEach(b=>{
+      b.style.padding = '6px 10px';
+      b.style.borderRadius = '999px';
+      b.style.fontWeight = 700;
+    });
+
+  </script>
+</body>
+</html>
